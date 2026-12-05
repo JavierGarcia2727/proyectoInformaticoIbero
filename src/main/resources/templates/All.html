@@ -30,7 +30,7 @@
 
 				</thead>
 				<tbody>
-					<tr th:each="item: ${empleados}" >
+					<tr th:each="item: ${empleado}" >
 						<td><img
 							th:if="${item.foto != null && #strings.length(item.foto) > 0}"
 							class="img-thumbnail rounded float-left" style="max-width: 75px;"
@@ -42,16 +42,16 @@
 						<td th:text="${item.apeMaterno}"></td>
 
 
-						<td
-							th:text="${#temporals.format(item.fechaNacimiento, 'dd/MM/YYYY')}"></td>
+						<!--  <td
+							th:text="${#temporals.format(item.fechaNacimiento, 'dd/MM/YYYY')}"></td>-->
 						<!-- <td th:text="${#temporals.format(item.fechaRegistro, 'dd/MM/YYYY hh:mm a')}"></td> -->
 
-						<td th:text="${#temporals.format(item.fechaRegistro, 'dd/MM/YYYY hh:mm a')}"></td>
+						<!--<td th:text="${#temporals.format(item.fechaRegistro, 'dd/MM/YYYY hh:mm a')}"></td>
 							
 						<td><a class="btn btn-success btn-xs"
 							th:href="'/empleado/formEditar/'+${item.id}" th:text="'Editar'"></a>
 							<a class="btn btn-danger btn-xs"
-							th:href="'/empleado/deleteById/'+${item.id}" th:text="'Eliminar'"></a></td>
+							th:href="'/empleado/deleteById/'+${item.id}" th:text="'Eliminar'"></a></td>-->
 					</tr>
 
 
