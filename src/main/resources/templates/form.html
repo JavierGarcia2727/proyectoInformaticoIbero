@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="main/layout.html :: heade">
+<meta charset="utf-8">
+<!-- BOOTSTRAP 5 -->
+
+
+
+<title th:text="${titleForm}"></title>
+</head>
+<body>
+	<header th:insert="main/layout.html :: header"></header>
+
+	<div class="container-fluid">
+
+		<div class="container">
+			<h1>Registrar Empleados final 2324</h1>
+			<div class="card shadow col-6">
+
+				<!-- <div class="card-header bg-success"> -->
+				<div class="card-header">
+					<h1 class="text-center" th:text="${titleForm}"></h1>
+				</div>
+
+				<div class="card-body text-dark ">
+					<form th:action="@{/empleado/form}" th:object="${Empleado}"
+						method="POST" enctype="multipart/form-data">
+
+		<input type="hidden" th:field="*{id}">
+
+
+
+						<div class="form-group row mb-3 xs-3">
+							<label class="col-sm-2 col-form-label">Nombres</label>
+							<div class="col-sm-6">
+								<input type="text" th:field="*{nombre}" class="form-control"
+									placeholder="Ingrese su Nombre"
+									th:errorclass="'form-control alert-danger'" />
+								<div class="form-text text-danger"
+									th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></div>
+							</div>
+						</div>
+
+
+
+						<div class="form-group row mb-3 xs-3">
+							<label class="col-sm-2 col-form-label">Apellido Paterno</label>
+							<div class="col-sm-6">
+								<input type="text" th:field="*{apePaterno}" class="form-control"
+									placeholder="Ingrese su Apellido Paterno"
+									th:errorclass="'form-control alert-danger'" />
+								<div class="form-text text-danger"
+									th:if="${#fields.hasErrors('apePaterno')}"
+									th:errors="*{apePaterno}"></div>
+							</div>
+						</div>
+						<div class="form-group row mb-3 xs-3">
+							<label class="col-sm-2 col-form-label">Apellido Materno</label>
+							<div class="col-sm-6">
+								<input type="text" th:field="*{apeMaterno}" class="form-control"
+									placeholder="Ingrese su Apellido Materno"
+									th:errorclass="'form-control alert-danger'" />
+								<div class="form-text text-danger"
+									th:if="${#fields.hasErrors('apeMaterno')}"
+									th:errors="*{apeMaterno}"></div>
+							</div>
+						</div>
+
+	<!-- <div class="mb-3">
+					<label for="fechaNacimiento">Fecha Nacimiento : </label> <input
+						id="fechaNacimiento" type="date" th:field="*{fechaNacimiento}"
+						class="form-control" th:errorClass="is-invalid">
+					<div th:if="${#fields.hasErrors('fechaNacimiento')}"
+						th:errors="*{fechaNacimiento}" class="invalid-feedback"></div>
+						
+							<div class="form-group row mb-3 xs-3">
+							<label class="col-sm-2 col-form-label">Fecha Nacimiento </label>
+							<div class="col-sm-6">
+								<input type="date" th:field="*{fechaNacimiento}" class="form-control"
+									placeholder="Ingrese su Apellido Materno"
+									th:errorclass="'form-control alert-danger'" />
+								<div class="form-text text-danger"
+									th:if="${#fields.hasErrors('fechaNacimiento')}"
+									th:errors="*{fechaNacimiento}"></div>
+							</div>
+						</div>
+				</div>  -->
+				
+				
+				<div class="form-group row mb-3 xs-3">
+							<label class="col-sm-2 col-form-label">Fecha Nacimiento </label>
+							<div class="col-sm-6">
+								<input id="fechaNacimiento" type="date" th:field="*{fechaNacimiento}" class="form-control"
+									placeholder="Ingrese su Apellido Materno"
+									th:errorclass="'form-control alert-danger'" />
+								<div class="form-text text-danger"
+									th:if="${#fields.hasErrors('fechaNacimiento')}"
+									th:errors="*{fechaNacimiento}"></div>
+							</div>
+						</div>
+			 
+
+						<div class="form-group row mb-3 xs-3">
+							<label class="col-sm-2 col-form-label">Tipo de documento</label>
+							<div class="col-sm-6">
+								<select th:errorclass="'form-control alert-danger'"
+									class="form-control" th:field="*{tDocumento}">
+									<option value="">Seleccione</option>
+
+
+									<option th:value="'Carnet Extrajero'"
+										th:text="'Carnet Extrajero'"></option>
+									<option th:value="'D.N.I'" th:text="'D.N.I'"></option>
+									<option th:value="'Dui'" th:text="'Dui'"></option>
+
+
+								</select>
+								<div class="form-text text-danger"
+									th:if="${#fields.hasErrors('tDocumento')}"
+									th:errors="*{tDocumento}"></div>
+							</div>
+						</div>
+
+
+
+
+						<div class="form-group row mb-3 xs-3">
+							<label class="col-sm-2 col-form-label">numero de
+								documento</label>
+							<div class="col-sm-6">
+								<input type="text" th:field="*{nDocumento}" class="form-control"
+									placeholder="Ingrese numero de documento"
+									th:errorclass="'form-control alert-danger'" />
+								<div class="form-text text-danger"
+									th:if="${#fields.hasErrors('nDocumento')}"
+									th:errors="*{nDocumento}"></div>
+							</div>
+						</div>
+
+
+
+						<div class="input-group mb-3" style="margin-top: 5px;">
+							<input class="form-control" name="file" type="file" id="formFile">
+						</div>
+
+
+
+
+						<div class="col-sm-5 text-center mt-2">
+							<input type="submit" value="Guardar" class="btn btn-outline-info"
+								style="width: 50%;" />
+						</div>
+
+
+
+					</form>
+				</div>
+			</div>
+
+		</div>
+	</div>
+
+
+	<footer th:insert="main/layout.html :: footer"></footer>
+</body>
+</html>
