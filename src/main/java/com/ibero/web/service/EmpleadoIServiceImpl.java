@@ -29,4 +29,13 @@ public class EmpleadoIServiceImpl implements EmpleadoService {
 
 	}
 
+	@Override
+	@Transactional(readOnly = true)
+	public Empleado findEmpleadoById(Integer id) {
+		
+		System.out.println("================ findById "+empleadorepo.findById(id).get());
+		
+		return empleadorepo.findById(id).orElse(null);
+	}
+
 }

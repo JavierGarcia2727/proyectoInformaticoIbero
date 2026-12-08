@@ -9,5 +9,6 @@ public interface EmpleadoService {
 	public List<Empleado> findAll();
 
 	public void regEmpleado(Empleado empleado);
+	public Empleado findEmpleadoById(Integer id);
 
 }
