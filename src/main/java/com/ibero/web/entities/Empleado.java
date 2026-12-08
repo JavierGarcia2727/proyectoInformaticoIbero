@@ -7,6 +7,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
 
 @Entity
@@ -25,6 +27,14 @@ public class Empleado {
 	private String nDocumento;
 	private String foto;
 
+	@PrePersist
+	@PreUpdate
+	public void prepersiste() {
+		
+		this.nomCompleto = this.apePaterno + " " + this.apeMaterno;
+	}
+	
+	
 	public Empleado() {
 
 	}

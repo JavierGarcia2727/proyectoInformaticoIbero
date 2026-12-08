@@ -15,7 +15,9 @@
 	<div class="container-fluid">
 
 		<div class="container">
-			<h1>Registrar Empleados final 2324</h1>
+
+			<!-- <div class="row justify-content-center"> -->
+
 			<div class="card shadow col-6">
 
 				<!-- <div class="card-header bg-success"> -->
@@ -32,19 +34,24 @@
 
 
 						<div class="form-group row mb-3 xs-3">
+
 							<label class="col-sm-2 col-form-label">Nombres</label>
 							<div class="col-sm-6">
-								<input type="text" th:field="*{nombre}" class="form-control" />
+
+								<input type="text" th:field="*{nombre}"
+									placeholder="Ingrese su npombre" class="form-control"
+									autocomplete="off" />
 
 							</div>
 						</div>
+
 
 						<div class="form-group row mb-3 xs-3">
 							<label class="col-sm-2 col-form-label">Apellido Paterno</label>
 							<div class="col-sm-6">
 								<input type="text" th:field="*{apePaterno}" class="form-control"
 									placeholder="Ingrese su Apellido Paterno"
-									th:errorclass="'form-control alert-danger'" />
+									th:errorclass="'form-control alert-danger'" autocomplete="off" />
 								<div class="form-text text-danger"
 									th:if="${#fields.hasErrors('apePaterno')}"
 									th:errors="*{apePaterno}"></div>
@@ -55,7 +62,7 @@
 							<div class="col-sm-6">
 								<input type="text" th:field="*{apeMaterno}" class="form-control"
 									placeholder="Ingrese su Apellido Materno"
-									th:errorclass="'form-control alert-danger'" />
+									th:errorclass="'form-control alert-danger'" autocomplete="off" />
 								<div class="form-text text-danger"
 									th:if="${#fields.hasErrors('apeMaterno')}"
 									th:errors="*{apeMaterno}"></div>
@@ -117,7 +124,7 @@
 							<div class="col-sm-6">
 								<input type="text" th:field="*{nDocumento}" class="form-control"
 									placeholder="Ingrese numero de documento"
-									th:errorclass="'form-control alert-danger'" />
+									th:errorclass="'form-control alert-danger'" autocomplete="off" />
 								<div class="form-text text-danger"
 									th:if="${#fields.hasErrors('nDocumento')}"
 									th:errors="*{nDocumento}"></div>
@@ -146,6 +153,7 @@
 
 		</div>
 	</div>
+
 
 
 	<footer th:insert="main/layout.html :: footer"></footer>
