@@ -38,4 +38,11 @@ public class EmpleadoIServiceImpl implements EmpleadoService {
 		return empleadorepo.findById(id).orElse(null);
 	}
 
+	@Override
+	public void deleteById(Integer id) {
+		
+		empleadorepo.deleteById(id);
+		
+	}
+
 }

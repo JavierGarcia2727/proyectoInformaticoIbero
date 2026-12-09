@@ -25,8 +25,8 @@
 						<th>Ap. Paterno</th>
 						<th>Ape. Materno</th>
 						<th>F Nacimiento</th>
-						<th>F Registro</th>
-						<th>...</th>
+						<th>N Documento</th>
+						<th>Acciones</th>
 					</tr>
 
 				</thead>
@@ -36,13 +36,18 @@
 							th:if="${item.foto != null && #strings.length(item.foto) > 0}"
 							class="img-thumbnail rounded float-left" style="max-width: 75px;"
 							th:src="@{'/Web_Fotos/' + ${item.foto}}" th:alt="${item.foto}" />
-						<!-- @{'/Web_Img/' --></td>
+							<!-- @{'/Web_Img/' --></td>
 
 						<td th:text="${item.nombre}"></td>
 						<td th:text="${item.apePaterno}"></td>
 						<td th:text="${item.apeMaterno}"></td>
+						<td>-----</td>
+						<td th:text="${item.nDocumento}"></td>
 						<td><a class="btn btn-success btn-xs"
-							th:href="'/empleado/formEditar/'+${item.id}" th:text="'Editar'"></a></td>
+							th:href="'/empleado/formEditar/'+${item.id}" th:text="'Editar'"></a>
+							<a class="btn btn-danger btn-xs"
+							th:href="'/empleado/deleteById/'+${item.id}" th:text="'Eliminar'"></a>
+						</td>
 
 						<!--  <td
 							th:text="${#temporals.format(item.fechaNacimiento, 'dd/MM/YYYY')}"></td>-->

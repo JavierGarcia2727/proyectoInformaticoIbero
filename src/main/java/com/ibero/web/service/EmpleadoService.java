@@ -10,5 +10,7 @@ public interface EmpleadoService {
 
 	public void regEmpleado(Empleado empleado);
 	public Empleado findEmpleadoById(Integer id);
+	
+	public void deleteById(Integer id);
 
 }
